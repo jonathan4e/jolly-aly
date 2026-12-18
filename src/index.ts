@@ -7,7 +7,7 @@ config();
 const receiver = new VercelReceiver();
 
 const app = new App({
-    token: process.env.SLACK_BOT_TOKEN!,
+    token: process.env.SLACK_BOT_TOKEN,
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
     receiver,
     deferInitialization: true,
@@ -22,7 +22,7 @@ app.event('member_joined_channel', async ({event, say}) => {
 
 app.command('/jollytime', async ({command, ack, respond})=> {
   await ack();
-  await respond(`hey <@${command.user_id}>, its time to get jolly! dm aly with the word jolly and let's fill his dms!`)
+  await respond(`hey <@${command.user_id}>, its time to get jolly! this advent, lets all dm aly with the word jolly and let's fill his dms!`)
 });
 
 
