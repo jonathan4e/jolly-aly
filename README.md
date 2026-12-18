@@ -1,6 +1,6 @@
-# Jolly Aly
+# jolly-bot
 
-hey there! this is jolly aly, the jollier and cooler version of aly.
+hey there! this a jolly bot
 
 ## features
 
