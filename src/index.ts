@@ -15,7 +15,7 @@ const app = new App({
 
 app.event('member_joined_channel', async ({event, say}) => {
   if (event.channel === process.env.CHANNEL_ID){
-    await say(`yo <@${event.user}>, welcome to le! im jolly aly, the jolly and cooler version of aly.`)
+    await say(`yo <@${event.user}>, welcome to insidejokeoftheyear! im jolly aly, the jolly and cooler version of aly.`)
   }
 });
 
