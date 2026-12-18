@@ -1,39 +1,42 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
+import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
+
+const receiver = new VercelReceiver();
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
+    receiver,
+    deferInitialization: true,
 });
 
-(async () => {
+app.event('member_joined_channel', async ({event, say}) => {
+  if (event.channel === process.env.CHANNEL_ID){
+    await say(`yo <@${event.user}>, welcome to le! im jolly aly, the jolly and cooler version of aly.`)
+  }
+});
 
-  app.event('member_joined_channel', async ({event, say}) => {
-    if (event.channel === process.env.CHANNEL_ID){
-      await say(`yo <@${event.user}>, welcome to le! im jolly aly, the jolly and cooler version of aly.`)
-    }
-  });
 
-  app.command('/jollytime', async ({command, ack, respond})=> {
-    await ack();
-    await respond(`hey <@${command.user_id}>, its time to get jolly! dm aly with the word jolly and let's fill his dms!`)
-  });
+app.command('/jollytime', async ({command, ack, respond})=> {
+  await ack();
+  await respond(`hey <@${command.user_id}>, its time to get jolly! dm aly with the word jolly and let's fill his dms!`)
+});
 
-  app.command(`/about`, async ({command, ack, respond}) => {
-    await ack();
-    await respond(`hey <@${command.user_id}>, im jolly aly, the jolly and cooler version of aly.`)
-  });
 
-  app.event('app_mention', async ({event, say, client}) => {
-    if (event.text?.includes('jolly')) {
-      await client.reactions.add({channel: event.channel, timestamp: event.ts, name: 'check-aly'})
-      await say({text:"dm aly with the word jolly and let's fill his dms!", thread_ts: event.ts})
-    }
-  });
+app.command(`/about`, async ({command, ack, respond}) => {
+  await ack();
+  await respond(`hey <@${command.user_id}>, im jolly aly, the jolly and cooler version of aly.`)
+});
 
-  await app.start(process.env.PORT || 3000);
-  app.logger.info('Your slack bot is running!');
 
-})();
+app.event('app_mention', async ({event, say, client}) => {
+  if (event.text?.includes('jolly')) {
+    await client.reactions.add({channel: event.channel, timestamp: event.ts, name: 'check-aly'})
+    await say({text:"dm aly with the word jolly and let's fill his dms!", thread_ts: event.ts})
+  }
+});
+
+export default { fetch: receiver.fetch};
