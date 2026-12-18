@@ -35,7 +35,7 @@ app.command(`/about`, async ({command, ack, respond}) => {
 app.event('app_mention', async ({event, say, client}) => {
   if (event.text?.toLowerCase().includes('jolly')) {
     await client.reactions.add({channel: event.channel, timestamp: event.ts, name: 'check-aly'})
-    await say({text:"dm aly with the word jolly and let's fill his dms!", thread_ts: event.ts})
+    await say({text:"join the greatest inside joke in hc!lets all dm aly with the word jolly and let's fill his dms!", thread_ts: event.ts})
   }
 });
 
